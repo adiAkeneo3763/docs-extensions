@@ -10,15 +10,19 @@ When you create or edit a role under **Settings → Roles**, the permission tree
 
 | Permission | Allows the user to |
 |---|---|
+| **Maker Checker** | Shows the Maker Checker menu. |
 | **Configuration → View** | Open the Maker Checker configuration page. |
 | **Configuration → Update** | Change and save the configuration. |
 | **Configuration → Approval Users → View** | See the **Approval Users** tab. |
 | **Configuration → History → View** | See the **History** tab of the configuration. |
+| **Approval Requests** | Opens the Approval Requests list, sends drafts for approval, and adds comments. |
 | **Approval Requests → Approve** | Approve drafts. |
 | **Approval Requests → Reject** | Reject drafts. |
 | **Approval Requests → Publish** | Publish approved drafts to the live catalog. |
 
 A user counts as an **approval user** (a checker) if their account is active and their role has at least one of **Approve**, **Reject** or **Publish**, or the role's permission type is **All**. Administrators are therefore always approval users.
+
+A **maker** role needs **Approval Requests** plus the product (and DAM asset) edit permissions. A **checker** role needs at least one of **Approve**, **Reject** or **Publish**. Users whose role has none of those three permissions see only their own requests in the Approval Requests list.
 
 ---
 
@@ -40,7 +44,7 @@ A user counts as an **approval user** (a checker) if their account is active and
 2. Enter a name, for example `Product Maker`.
 3. Set **Permissions** to **Custom** and select **Dashboard** and **Catalog** (products, and any other catalog areas the maker works on).
 4. If makers also edit DAM assets, select the **DAM** section and set **DAM Directory Permissions**. See [DAM Asset Approvals](./dam-assets#before-you-start).
-5. Don't select any **Maker Checker → Approval Requests** permission. A maker can't approve their own work.
+5. Select the **Maker Checker → Approval Requests** base permission, but not **Approve**, **Reject** or **Publish**. A maker can send drafts and add comments, but can't approve their own work.
 6. Click **Save Role**.
 
 Both roles now appear in the roles list.

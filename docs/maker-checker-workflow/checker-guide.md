@@ -18,10 +18,10 @@ Go to **Maker Checker → Approval Requests**. The list shows every draft that's
 | **Entity Type** | **Product** or **Asset**. |
 | **Request Comment** | The comment the maker entered when sending the draft. |
 | **Entity Code** | The product SKU or the asset's identifier. |
-| **Status** | The current stage, for example **Waiting for Approval** or **Approved**. |
+| **Status** | The current stage: **Waiting for Approval**, **Approved**, **Rejected**, or **Published**. Users see only the statuses their role can act on: Approve shows Approved requests, Reject shows Rejected requests, and Publish shows Published requests. Users without any of these permissions see only their own requests that are Waiting for Approval. |
 | **Requested By** | The maker who sent the request. |
 | **Approval By** | Who has approved it so far. |
-| **Creation Date** | When the request was sent. |
+| **Creation Date** | When the request was last updated (for example, by an approval or rejection), not when it was first created. The list is sorted by this column. |
 
 Use **Search** and **Filter** to narrow the list. Once a draft is published, its request leaves this list.
 

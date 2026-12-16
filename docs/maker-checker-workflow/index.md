@@ -4,7 +4,10 @@ Store Link: [View on Webkul Store](https://store.webkul.com/unopim-maker-checker
 
 The **Maker Checker Workflow** extension adds a review step to product and asset changes in UnoPim. Edits made by a **maker** don't go live straight away. They're saved as a **draft**, sent for approval, and reviewed by one or more **checkers**. Only an approved draft can be published to the live catalog.
 
-Checkers compare the original and draft values side by side, leave comments, and approve, reject or publish the request. Every step appears in a visual status tracker on the product page, and the people involved are notified in UnoPim and by email.
+Checkers compare the original and draft values side by side, leave comments, and approve, reject or publish the request. Every step appears in a visual status tracker on the product page. When **Send Notifications** is enabled, the maker and all active checker users receive an in-app notification and an email when a request is sent for approval, approved, rejected, published, or commented on.
+
+> [!WARNING]
+> The approval workflow applies only to product and asset changes made in the admin panel. Changes made through the REST API or data imports are written to the live product directly, without a draft or approval. Deleting products from the product grid is also not subject to approval.
 
 ## How it works
 
@@ -68,8 +71,8 @@ Roles are ordinary UnoPim roles. A user is a checker if their role has at least 
 
 | Requirement | Version |
 |---|---|
-| **UnoPim** | 3.0.x or 3.1.x |
-| **PHP** | 8.3 or higher |
+| **UnoPim** | 3.x (v1.2.0 and later) |
+| **PHP** | 8.4.1+ (required by UnoPim 3.x) |
 | **Laravel** | 13.x |
 | **Queue worker** | Required for email notifications |
 | **Mail server** | SMTP (or any Laravel mail driver) for email notifications |

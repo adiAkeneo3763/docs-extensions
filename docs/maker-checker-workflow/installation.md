@@ -62,11 +62,14 @@ php artisan db:seed --class="Webkul\MakerChecker\Database\Seeders\MakerCheckerSt
 | `composer dump-autoload` | Regenerates Composer's autoloader so UnoPim can find the module's classes. |
 | `php artisan optimize:clear` | Clears cached bootstrap, configuration, route and view files. |
 | `php artisan migrate` | Creates the Maker Checker tables (configuration, drafts, comments and stages). |
-| `php artisan vendor:publish ...` | Copies the module's compiled CSS, JS and images to `public/themes`. |
-| `php artisan db:seed ...` | Seeds the workflow stages: Draft, Waiting for Approval, Approved, Rejected and Published. |
+| `php artisan vendor:publish ...` | Copies the pre-built Maker Checker CSS, JS and icon font to `public/themes/maker_checker/build`. The package has no publishable config file. |
+| `php artisan db:seed ...` | Seeds the five workflow stages (Draft, Waiting for Approval, Approved, Rejected, Published) into the `makerchecker_stages` table. |
+
+> [!WARNING]
+> Do not skip the seeder. Without the stages, no request appears in **Maker Checker > Approval Requests**, because the list filters requests by stage name.
 
 > [!NOTE]
-> The package ships with pre-built front-end assets, which `vendor:publish` copies into place. Run `npm install && npm run build` only if you change the package's front-end source.
+> The package ships with pre-built front-end assets, and `vendor:publish` in the previous step already copies them to `public/themes/maker_checker/build`. The root UnoPim `npm run build` does not build Maker Checker assets. Rebuild only if you modify the package's Vue or CSS sources, and run the build inside the package folder (`cd packages/Webkul/MakerChecker`).
 
 ## Step 6 - Configure email
 
@@ -82,7 +85,7 @@ MAIL_ENCRYPTION=tls
 MAIL_FROM_ADDRESS=pim@example.com
 ```
 
-Then run `php artisan optimize:clear` again so the new settings load.
+Then run `php artisan optimize:clear` again so the new settings load. Queue workers keep the mail settings they started with, so after changing mail settings run `php artisan config:clear` (or `php artisan config:cache` if you cache config) and `php artisan queue:restart`.
 
 ## Step 7 - Start the queue worker
 
@@ -93,6 +96,11 @@ php artisan queue:work
 ```
 
 > **Tip:** On a live server, run the queue worker under a process manager such as Supervisor, so it restarts automatically after a crash or deploy.
+
+> [!NOTE]
+> Without a running worker, notification emails stay in the queue and are never sent (unless `QUEUE_CONNECTION=sync`). In-app notifications are not queued.
+
+Emails are sent only when **Send Notifications** is enabled in the Maker Checker configuration. See [Configuration](./configuration).
 
 ---
 
