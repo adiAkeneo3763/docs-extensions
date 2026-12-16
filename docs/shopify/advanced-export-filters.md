@@ -1,10 +1,10 @@
 # Advanced Export Filters
 
-The connector on its own lets you narrow a product export by **channel, currency, SKU and status**. Shopify Pro adds the rest of UnoPim's filter set to the Shopify export, so you can send exactly the slice of the catalog you mean to - and nothing else.
+Besides **channel, currency, SKU and status**, the connector brings the rest of UnoPim's filter set to the Shopify export, so you can send exactly the slice of the catalog you mean to - and nothing else.
 
-Open **Data Transfer → Exports → Create Export**, set **Type** to `Shopify Product`, and the **Filters** panel now carries these extra fields.
+Open **Data Transfer → Exports → Create Export**, set **Type** to `Shopify Product`, and the **Filters** panel carries these fields.
 
-![A Shopify Product export with every Pro filter marked](./images/pro-export-filters-panel.png)
+![A Shopify Product export with the advanced filters marked](./images/pro-export-filters-panel.png)
 
 ---
 
@@ -70,7 +70,7 @@ This is the filter that keeps half-finished products out of a live store.
 | **Updated products between two dates** | **Start date**, **End date** | Products changed in that range. |
 | **Updated products since last export** | - | Products changed since this profile last ran. |
 
-**Updated since last export** is the one to reach for on a [scheduled export](./pro-scheduled-exports): a nightly job that only sends what actually changed, instead of re-pushing the whole catalog every night.
+**Updated since last export** is the one to reach for on a [scheduled export](./scheduled-exports): a nightly job that only sends what actually changed, instead of re-pushing the whole catalog every night.
 
 ---
 
@@ -87,6 +87,20 @@ SKU is not offered here, because the export already has a dedicated SKU field.
 ## With Media
 
 Turning **With Media** off is not just cosmetic - no files are uploaded to Shopify at all, and file-type metafields are dropped from the payload. Use it when you want a fast text-only refresh, or when the images are managed on the Shopify side.
+
+---
+
+## Category and metaobject exports
+
+The connector also adds filters to two other export types:
+
+| Export type | Filter | What it does |
+|---|---|---|
+| **Shopify Category** | **Locales** | The locales whose translations are sent. |
+| **Shopify Category** | **Categories** | Export only the selected categories. |
+| **Shopify Category** | **With Children** | Off by default. Also sends every child category of the selected categories. |
+| **Shopify Category** | **With Media** | On by default. Turn off to skip collection images. |
+| **Shopify Metaobjects** | **Currency** | The currency used for money fields on metaobject entries. |
 
 ---
 

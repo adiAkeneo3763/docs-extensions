@@ -30,10 +30,10 @@ The **UnoPim Job Scheduler** runs your import and export jobs automatically. Set
 | **Easy presets** | Hourly, Daily, Weekly, Monthly, or your own cron expression |
 | **Recurring or One-Time** | Repeat a job, or run it only once |
 | **Timezone support** | Jobs run at the right local time |
-| **Auto retry** | Failed runs are retried automatically |
-| **Email alerts** | Get an email when a job succeeds or fails |
+| **Max Retries** | Failed runs are retried automatically; set how many attempts a job gets |
+| **Email alerts** | Get an email when a job completes successfully or fails |
 | **History and logs** | See every run with row counts, duration and step-by-step logs |
-| **Cancel running jobs** | Stop stuck jobs with one click |
+| **Cancel Executions** | Mark queued or running executions as cancelled |
 | **Role-based access** | Choose which users can create, run or cancel jobs |
 
 ---
@@ -46,3 +46,25 @@ The **UnoPim Job Scheduler** runs your import and export jobs automatically. Set
 | **PHP** | 8.4.1 or newer |
 | **Cron** | One server cron entry (see [Installation](./installation)) |
 | **Queue worker** | Any queue driver: database, redis, sqs, and so on |
+| **webkul/data-transfer** | Bundled with UnoPim core |
+
+> [!NOTE]
+> UnoPim 2.x installs must use Job Scheduler 1.1.x. Version 1.2.0 and later need UnoPim 3.x and PHP 8.4.
+
+
+---
+
+## Permissions
+
+Access is controlled under **Settings → Roles**. The Job Scheduler permission tree is:
+
+| Permission | Allows |
+|---|---|
+| **Job Scheduler → Scheduled Jobs** | View the scheduled job list |
+| ↳ **Create** | Create scheduled jobs |
+| ↳ **Edit** | Edit jobs and change their status (including the **Update Status** mass action) |
+| ↳ **Job Execute** | Run Now and Dry Run (no button for these in the current admin UI) |
+| ↳ **Delete** | Delete jobs, single or in bulk |
+| **Job Scheduler → Execution History** | View execution history and execution details |
+| ↳ **Cancel** | **Cancel Execution**, **Cancel Selected**, and **Cancel All Running** |
+| **Job Scheduler → Execution Logs** | View execution logs |
