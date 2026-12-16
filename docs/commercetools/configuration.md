@@ -8,7 +8,7 @@ Change these values in your UnoPim `.env` file, then run `php artisan optimize:c
 
 | Setting | Default | What it does |
 |---|---|---|
-| `COMMERCETOOLS_ENABLED` | `true` | Set to `false` to switch the connector off without uninstalling it. |
+| `COMMERCETOOLS_ENABLED` | `true` | Reserved. The current version does not read this value, so setting it to `false` does **not** switch the connector off. To stop using a connection, set it to inactive. |
 | `COMMERCETOOLS_API_TIMEOUT` | `30` | How many seconds to wait for commercetools to answer a request. |
 | `COMMERCETOOLS_API_RETRIES` | `3` | How many times a failed request is tried again. |
 | `COMMERCETOOLS_API_RETRY_DELAY_MS` | `1000` | How long to wait between retries, in milliseconds. |

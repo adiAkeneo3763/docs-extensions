@@ -48,7 +48,7 @@ The connector works in both directions. Attribute families, categories and produ
 
 | Requirement | Version |
 |---|---|
-| **UnoPim** | 3.1.x (compatible with 3.0.x) |
+| **UnoPim** | 3.1.x (connector v1.1.1); connector v1.1.0 targets 3.0.x |
 | **PHP** | 8.4.1 or higher |
 | **Laravel** | 13.x |
 | **commercetools** | A project with an API client. See [commercetools API Client](./commercetools-setup). |

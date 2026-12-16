@@ -22,12 +22,15 @@ Click **Create Connection** in the top-right corner.
 | **Project Key** | The `project_key` from your API client. Lowercase letters, digits, hyphens and underscores only. |
 | **Client ID** | The `client_id` from your API client. A Project Key and Client ID pair can be used by only one connection. |
 | **Client Secret** | The `secret` from your API client. Stored encrypted and never shown after saving. |
-| **Region** | Your project region, e.g. `europe-west1.gcp` or `us-east-2.aws`. |
+| **Region** | Your project region only, e.g. `europe-west1.gcp` or `us-east-2.aws`. The connector builds `https://api.<region>.commercetools.com` and `https://auth.<region>.commercetools.com` from it. |
 | **Scopes** | One scope per line, e.g. `manage_project`. Leave blank to use `manage_project`. |
 
 ![Create Commercetools Connection form](./images/setup/connection-form.png)
 
 > **Note:** You don't need to add the project key to a scope. Writing `manage_project` is enough — UnoPim adds `:your-project-key` for you. A scope copied from commercetools, such as `manage_project:my-shop`, also works.
+
+> [!WARNING]
+> Do not paste the full API URL into **Region**. On save, UnoPim requests a token from commercetools with these values; if it fails, the connection is not saved and the error is shown on the fields.
 
 ## Step 4 — Save the connection
 
