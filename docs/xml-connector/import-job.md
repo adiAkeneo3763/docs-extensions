@@ -112,4 +112,4 @@ Each import type has a downloadable sample:
 - Click **Download sample XML** in the **Create Template** dialog. The sample changes with the selected Import Type.
 - Or use the download link under the file upload on the **Create Import** form.
 
-The samples are also published to `storage/app/public/data-transfer/samples/` (`products.xml`, `categories.xml`, `attributes.xml`, `attribute-options.xml`).
+The sample files ship inside the package at `packages/Webkul/XmlConnector/src/Resources/samples/`. On first boot the connector copies each sample to the `public` storage disk (`storage/app/public/data-transfer/samples/<entity>.xml`), which is what the download links serve. An existing copy there is never overwritten.

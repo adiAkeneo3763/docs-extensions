@@ -98,6 +98,9 @@ Every required field must be mapped, or given a default value, before you can sa
 
 The fields you can map depend on the import type.
 
+> [!NOTE]
+> Import jobs store only a reference to the template. The mapping is read each time a job runs, so saving changes here affects the next run of every import job that uses this template.
+
 ### XML Products
 
 Map tags to any UnoPim product attribute. The attributes that are required in your catalog (for example `sku`, `name`, `url_key`) must be mapped. How values are read:

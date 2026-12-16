@@ -2,7 +2,7 @@
 
 A **catalog** in Shopify is how one store sells the same product at a different price to a different audience - a region, a country, or a B2B company location. Shopify stores this as a *catalog* attached to one or more *markets*, with a *price list* behind it.
 
-Shopify Pro lets you build and maintain those catalogs from UnoPim, and push prices into them from your UnoPim price attributes.
+The connector lets you build and maintain those catalogs from UnoPim, and push prices into them from your UnoPim price attributes.
 
 > [!IMPORTANT]
 > Catalogs and catalog prices work with both **Manual** (custom app) and **SaaS** Shopify credentials.
@@ -18,6 +18,22 @@ Go to **Shopify → Credentials**, edit the credential for the store you want, a
 ![Catalogs tab on a Shopify credential](./images/pro-catalogs-list.png)
 
 The grid shows the title, status, kind, currency, markets, pricing strategy, and whether the catalog has been synced to Shopify yet.
+
+---
+
+## Access scopes for catalogs and prices
+
+Catalogs work with **Manual** (custom app) and **SaaS** credentials. Add these scopes to the Shopify app used by the credential. In the **Dev Dashboard**, open the app's version tab, go to **Access scopes**, and click **Select scopes** - the same screen used in [Shopify Setup](./shopify-setup#step-7-configure-api-scopes).
+
+<ScopeTable :scopes="[
+  { name: 'Markets', permissions: ['read_markets'] },
+  { name: 'Catalogs and price lists', permissions: ['write_products', 'read_products'] }
+]" />
+
+`write_products` is required to create or update catalogs, price lists, and fixed catalog prices. Shopify does not provide a separate price-list access scope. `read_markets` lets the connector load the markets available for a catalog.
+
+> [!IMPORTANT]
+> The Shopify user who creates or edits catalogs also needs Shopify permissions to view markets and create or edit catalogs. API scopes alone are not enough.
 
 ---
 
@@ -98,10 +114,10 @@ This is the decision that matters most, so it is worth being explicit:
 
 ## Sending catalogs to Shopify
 
-Catalogs reach Shopify through an export job of type **Shopify Catalog**.
+Catalogs reach Shopify through an export job of type **Shopify Catalogs**.
 
 1. Go to **Data Transfer → Exports → Create Export**.
-2. Enter a **Code** (for example `shopify-catalog-export`) and set **Type** to `Shopify Catalog`.
+2. Enter a **Code** (for example `shopify-catalog-export`) and set **Type** to `Shopify Catalogs`.
 3. Pick the **Shopify credentials** for the store whose catalogs you want to publish.
 4. Click **Save Export**, then **Export Now**.
 
@@ -115,7 +131,7 @@ If Shopify refuses something, the reason is written back onto the catalog and sh
 
 Catalog **prices** are not sent by the catalog export - they ride along with the **product** export.
 
-Run your normal **Shopify Product** export for the same credential. After the products are synced, Pro runs a catalog price phase that writes the fixed prices into each catalog's price list.
+Run your normal **Shopify Product** export for the same credential. After the products are synced, the connector runs a catalog price phase that writes the fixed prices into each catalog's price list.
 
 The job log tells you exactly what happened:
 
@@ -133,7 +149,7 @@ A catalog using a **percentage adjustment** needs no price phase at all - Shopif
 If the catalogs already exist in Shopify, you can pull them into UnoPim instead of re-entering them.
 
 1. Go to **Data Transfer → Imports → Create Import**.
-2. Set **Type** to `Shopify Catalog` and pick the credential.
+2. Set **Type** to `Shopify Catalogs` and pick the credential.
 3. Save and run the import.
 
 Each Shopify catalog lands in the Catalogs tab of that credential, already marked as synced.
@@ -142,11 +158,12 @@ Each Shopify catalog lands in the Catalogs tab of that credential, already marke
 
 ## Importing catalog prices
 
-The **Shopify Catalog Price** import type pulls the prices out of a catalog's price list and writes them onto your UnoPim products.
+The **Shopify Catalog Prices** import type pulls the prices out of a catalog's price list and writes them onto your UnoPim products.
 
 | Field | What to do |
 |---|---|
 | **Shopify credentials** | The store to read from. |
+| **Channel** / **Locale** | The UnoPim channel and locale the prices are written to. |
 | **On Existing Price** | `Keep the UnoPim price` leaves a product alone if it already has a value in that currency. `Overwrite with the Shopify price` replaces it. |
 
 The import needs a price attribute on the **import mapping** - without one it is skipped and the log says:

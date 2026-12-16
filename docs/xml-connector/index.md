@@ -47,7 +47,7 @@ The template only stores the structure and the field mapping. The XML data file 
 - **Mass actions**: delete templates or update their status in bulk from the listing.
 - **Error report**: failed rows are listed in the Job Tracker with a downloadable full report.
 - **Change history**: every template change is versioned in the template's **History** tab.
-- **Role-based access control**: separate permissions for create, edit, update, rename, delete, mass update, mass delete, and toggle status.
+- **Role-based access control**: under **XML → Mapping Templates** on the Roles screen, separate permissions for **Create**, **Edit**, **Update**, **Update Template Name**, **Delete**, **Mass Update**, **Mass Delete**, and **Toggle Status**.
 
 ## Requirements
 
