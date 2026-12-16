@@ -2,31 +2,31 @@
 
 The Custom XLSX Connector has no dedicated settings page. Configuration is split across three areas:
 
-1. **Templates** — the mapping payloads, managed under **Custom XLSX Connector → Templates**.
-2. **Permissions** — assigned via admin roles, controlling who can see and modify templates.
-3. **Standard Data Transfer settings** — the queue, file storage, and upload limits already configured for UnoPim's import/export pipeline.
+1. **Templates** - the mapping payloads, managed under **Custom XLSX Connector → Templates**.
+2. **Permissions** - assigned via admin roles, controlling who can see and modify templates.
+3. **Standard Data Transfer settings** - the queue, file storage, and upload limits already configured for UnoPim's import/export pipeline.
 
 ## Permissions
 
-The connector adds a **Custom XLSX Connector** section inside **Settings → Roles**. Expand it to control what each admin user can do with templates:
+The connector adds an **XLSX Connector** section inside **Settings → Roles**. Expand it to control what each admin user can do with templates:
 
 | Permission | What the user can do |
 |---|---|
-| **View** | See the Templates listing page |
+| **Templates** | See the Templates listing page |
 | **Create** | Create a new template |
 | **Edit** | Open, modify, and save a template; also toggle its status |
 | **Delete** | Delete a single template |
-| **Bulk Enable / Disable** | Change the status of multiple templates at once |
-| **Bulk Delete** | Delete multiple templates at once |
+| **Mass Update** | Change the status of multiple templates at once |
+| **Mass Delete** | Delete multiple templates at once |
 
 To grant access:
 
 1. Go to **Settings → Roles** and open or create the relevant role.
-2. Expand **Custom XLSX Connector → Templates** and tick the permissions you want to grant.
+2. Expand **XLSX Connector → Templates** and tick the permissions you want to grant.
 3. Assign the role to the admin user.
 
 ::: warning
-There is no separate "use template in a job" permission. Any user who can run an import or export job can select any **Enabled** template. To hide a template from job dropdowns without deleting it, set its status to **Disabled**.
+There is no separate "use template in a job" permission. Any user who can run an import or export job can select any **Enabled** template. To hide a template from job dropdowns without deleting it, set its status to **Disabled**. Jobs that were already saved with that template keep using it.
 :::
 
 ## Prerequisites
@@ -53,15 +53,9 @@ Imported uploads and generated export files use UnoPim's standard Data Transfer 
 php artisan storage:link
 ```
 
-### Sample file
+### Import files
 
-Both the importer and exporter ship with a sample file reference:
-
-```
-data-transfer/samples/products.csv
-```
-
-Use **Download Sample** inside any import or export job screen to download a structured example before authoring a template.
+The XLSX Products importer accepts `.csv`, `.xls`, and `.xlsx` uploads. The file's header row must match the selected template's import mapping; use a small representative file when creating or changing a template.
 
 ## Template status
 
@@ -71,8 +65,10 @@ Each template has a `status` flag (default: enabled). Disabled templates:
 - do **not** appear in the import/export job template picker
 - can be re-enabled at any time from the listing or the edit page
 
+Jobs store only the template ID. The template's mapping is read each time a job runs, so saving changes to a template affects the next run of every import and export job that uses it, and disabling a template does not stop jobs that already reference it.
+
 Use the toggle on the listing row, or the **Mass Update** action, to change status in bulk without editing each template.
 
 ## Localization
 
-Admin UI translations ship for 30+ locales under `src/Resources/lang/`. The connector follows the active admin locale set in UnoPim's language settings — no extra configuration is required.
+Admin UI translations ship for 30+ locales under `src/Resources/lang/`. The connector follows the active admin locale set in UnoPim's language settings - no extra configuration is required.

@@ -30,6 +30,7 @@ This helps businesses speed up catalog updates, reduce manual work, and keep pro
 - **Retrieve product media as public URLs through the API** for easier external integration.
 - **Handle bulk image uploads through CSV/XLSX files** for faster catalog management.
 - **Access image, file, asset, and gallery URLs through API integration** where supported by the module.
+- **Send public URLs in product webhooks** instead of storage paths for media and asset attributes.
 
 ## Why It Is Useful
 
@@ -42,7 +43,7 @@ You can also explore these UnoPim modules:
 - **UnoPim Shopify Connector** to connect your Shopify store with UnoPim and manage data transfer more easily.
 - **UnoPim DAM (Digital Asset Management)** to organise and manage digital assets such as images, videos, and documents in one place.
 
-> **Note:** This module also supports returning the product media type `image` attribute value as a public URL through the API.
+> **Note:** The product REST API returns `image`, `file`, `gallery`, and DAM `asset` attribute values as public URLs.
 
 ## How to Use It
 

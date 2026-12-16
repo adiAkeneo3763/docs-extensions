@@ -73,14 +73,17 @@ Open an imported product from **Catalog > Products**. The **Media** section show
 
 ![Product edit page with imported image, gallery and spec sheet](./assets/import/product-media-result.png)
 
-The media is now stored on your UnoPim server (or on your configured storage disk, such as AWS S3). The product keeps working even if the original URLs go offline. You can then export it again as public URLs on your own domain. See [Export Product Media as Public URLs](./export-usage).
+The media is now stored on your UnoPim server (or on your configured storage disk, such as AWS S3). The downloaded file is saved to UnoPim's default filesystem disk, and the product stores that local path, not the source URL. Changing or deleting the file at the source URL later does not update the product; import the row again to replace it. Cells that contain a file name instead of a URL are still read from the import's **Images** directory, as in a normal UnoPim import.
+
+The product keeps working even if the original URLs go offline. You can then export it again as public URLs on your own domain. See [Export Product Media as Public URLs](./export-usage).
 
 ## Security
 
 URLs are downloaded by your server, so the extension only fetches what is safe:
 
 - Only `http` and `https` URLs on public addresses are fetched. Redirects to internal hosts are not followed.
-- Responses that would be served as HTML or scripts are refused.
+- Image URLs must answer with an image `Content-Type` (JPEG, PNG, GIF, BMP, WebP, TIFF, SVG, ICO, HEIF/HEIC, or AVIF). Otherwise the row fails with an *"... is not a valid or accessible URL"* error.
+- URLs whose file name ends in an HTML, JavaScript, or PHP extension are refused. Responses that would be served as HTML or scripts are refused.
 - Local media paths must stay inside the public media root.
 
 To import from a server on your own network (for example an internal DAM or file server), add this to `.env` and run `php artisan optimize:clear`:
@@ -90,6 +93,9 @@ PUBLIC_URL_ALLOW_PRIVATE_NETWORK=true
 ```
 
 Link-local and cloud-metadata addresses (such as `169.254.169.254`) stay blocked even with this setting.
+
+> [!NOTE]
+> Imports run in the queue worker. If configuration is cached, run `php artisan config:cache` after changing `.env`, then `php artisan queue:restart` so running workers load the new value.
 
 ## Troubleshooting
 

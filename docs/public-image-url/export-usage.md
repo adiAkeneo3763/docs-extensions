@@ -67,6 +67,20 @@ With **By Public Url**, you get a single CSV/XLSX file (no ZIP). The `image`, `g
 - **gallery** attributes: several URLs in one cell, separated by commas.
 - URLs are built from your `APP_URL`, so set `APP_URL` in `.env` to the public domain other systems will use.
 
+## How Public URLs Are Built
+
+Public URLs are not stored. They are built from the file's storage path each time an export runs or the API is called, using the default filesystem disk (`FILESYSTEM_DISK`):
+
+| Disk | URL in the export |
+|---|---|
+| `public` (default) | `APP_URL` + `/storage/<path>`. `APP_URL` must be the public domain of your UnoPim, and `php artisan storage:link` must have been run. |
+| Disk with `visibility` set to `private` | A temporary signed URL that expires after **60 minutes**. |
+| `s3` or another cloud disk | The disk's own URL (its `url` setting, for example a CDN or bucket URL). |
+| DAM `asset` attribute on a non-`s3` disk | The DAM file route `<admin URL>/dam/file/fetch/<path>`. |
+
+> [!WARNING]
+> If you change `APP_URL` or the disk URL, files exported earlier keep the old URLs. Run the export again to get new URLs. If configuration is cached, run `php artisan config:clear` (or `config:cache`), then `php artisan queue:restart`, because exports run in queue workers that keep the configuration they started with.
+
 ## Public URL vs ZIP
 
 | | By Public Url | By Zip |
