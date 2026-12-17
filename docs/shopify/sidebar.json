@@ -39,9 +39,13 @@
     ]
   },
   {
-    "text": "Import Jobs",
+    "text": "Pricing & Automation",
     "items": [
-      { "text": "Create Import Job", "link": "/shopify/import-job" }
+      { "text": "Catalogs & Catalog Prices", "link": "/shopify/catalogs" },
+      { "text": "Scheduled Exports", "link": "/shopify/scheduled-exports" },
+      { "text": "Real-Time Sync", "link": "/shopify/realtime-sync" },
+      { "text": "Advanced Export Filters", "link": "/shopify/advanced-export-filters" },
+      { "text": "Advanced Mapping", "link": "/shopify/advanced-mapping" }
     ]
   },
   {
