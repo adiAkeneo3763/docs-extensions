@@ -95,6 +95,8 @@ Instead of a custom app, a store can connect through the UnoPim connector app in
 
 ---
 
+Before entering credentials, ensure your Shopify custom app has all required [API Scopes](./shopify-setup#step-7---configure-api-scopes) enabled.
+
 ## Permissions
 
 Admin users whose role is not set to **All** need these permissions under **Settings → Roles**, in the **Shopify** group: **Credentials** (**Create**, **Edit**, **Delete**, and **Catalogs**), **Export Mappings**, **Collection Mappings**, **Import Mappings**, **Metafield Definitions** (**Create**, **Edit**, **Delete**, **Mass Delete**), **Metaobject Definitions** (**Create**, **Edit** with **Create Entry**, **Edit Entry**, **Delete Entry**, **Delete**, **Mass Delete**) and **Settings**.

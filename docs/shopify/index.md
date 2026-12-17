@@ -99,6 +99,18 @@ Export your product data in **multiple languages**. If you manage a multilingual
 ### Multiple Shopify Stores
 Connect **more than one Shopify store** to the same UnoPim instance by providing separate credentials for each store. Manage everything centrally without switching between systems.
 
+### Real-Time Product Sync
+Push updated products to Shopify within seconds of saving them in UnoPim — enabled per store credential. See [Real-Time Sync](./realtime-sync).
+
+### Scheduled Exports
+Run any Shopify export automatically on a recurring or one-time cron schedule. See [Scheduled Exports](./scheduled-exports).
+
+### Shopify Catalogs & B2B Catalog Prices
+Create and sync **Region** and **B2B** catalogs, manage product inclusions/exclusions, configure **B2B Quantity Rules (MOQ, Increments, Maximum Limits)** and **Volume Pricing Breaks** (up to 10 breaks per variant), and push or import catalog prices. See [Catalogs & Catalog Prices](./catalogs).
+
+### Advanced Export Filters & Mapping
+Filter exports by locales, attributes, attribute families, categories, completeness, date conditions, and custom attribute conditions — plus map **Money** / extended **Measurement** metafields, **Product Associations & Bundles**, and **External Image/Video URLs**. See [Advanced Export Filters](./export-filters) and [Advanced Mapping](./advanced-mapping).
+
 ### Sync Updates Easily
 Already exported your products? No problem. Simply re-run the export job at any time to **push updates** from UnoPim to Shopify - no manual edits needed on the Shopify side.
 
@@ -125,7 +137,7 @@ The connector is not just for exporting. You can also pull data **from Shopify i
 | **Shopify Category** | Imports Shopify collections as UnoPim categories |
 | **Shopify Attribute** | Imports Shopify product attributes into UnoPim |
 | **Shopify Family Variant Attribute Assignment** | Maps variant attributes to the correct UnoPim product families |
-| **Shopify Product** | Imports Shopify products into UnoPim |
+| **Shopify Product** | Imports Shopify products and associations into UnoPim |
 | **Shopify Metafield Definitions** | Imports existing Shopify metafield definitions into UnoPim |
 | **Shopify Metaobject** | Imports Shopify metaobject definitions and their entries into UnoPim |
 | **Shopify Catalogs** | Imports Shopify catalogs into UnoPim |

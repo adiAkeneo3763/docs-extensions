@@ -116,6 +116,16 @@ If any of these are missing, run `php artisan optimize:clear` again, confirm the
 
 ---
 
+## Enable the Server Scheduler
+
+This step is only needed for [Scheduled Exports](./scheduled-exports). Add one entry to your server's crontab:
+
+```cron
+* * * * * cd /path/to/unopim && php artisan schedule:run >> /dev/null 2>&1
+```
+
+---
+
 ## Console Commands
 
 | Command | Purpose |
