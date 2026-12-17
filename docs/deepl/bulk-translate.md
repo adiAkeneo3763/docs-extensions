@@ -37,6 +37,9 @@ Click **Bulk Translate**.
 
 You'll see *X product(s) queued for DeepL translation.*
 
+> [!NOTE]
+> Bulk translate fills empty target values. Existing values are overwritten only when **Replace Existing Value** is on for the default key (see [Credentials](./credentials)).
+
 ### Step 3 - Progress
 
 The wizard switches to a progress view - *Translating products…* with a progress bar, a percentage, and *X of Y batches complete*.
@@ -46,6 +49,6 @@ The wizard switches to a progress view - *Translating products…* with a progre
 - While it runs you'll see *Processing… Please wait.* You can close the popup - the job keeps running in the background.
 - When it's done the title changes to *Translation complete!* (or *Translation failed.* if any batch had errors). Click **Close**.
 
-## Watch the progress later
+## Watch the progress
 
-Open **Settings > Data Transfer > Tracker**. The job appears there too. See [Watch progress](./tracker) for details.
+Open **Data Transfer → Job Tracker**. The job appears there too. See [Watch progress](./tracker) for details.

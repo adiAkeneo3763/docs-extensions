@@ -1,6 +1,6 @@
 # Shared Links
 
-Shared links let you hand an asset or a whole directory to someone who has **no UnoPim account** — a client, a printer, an agency — by sending them a single URL. They see a clean public viewer; they never touch your admin panel.
+Shared links let you hand an asset or a whole directory to someone who has **no UnoPim account** - a client, a printer, an agency - by sending them a single URL. They see a clean public viewer; they never touch your admin panel.
 
 ---
 
@@ -17,6 +17,8 @@ Access is controlled by three things:
 - the **token** itself, which is 40 random characters and cannot be guessed;
 - an optional **expiry date**, after which the link stops working;
 - **revocation**, which lets you switch a link off at any moment.
+
+Only the token is stored. The full URL is built from your UnoPim address each time it is shown, so a link already sent keeps working only while that address (for example `APP_URL`) still points to your UnoPim instance.
 
 > [!IMPORTANT]
 > Shared links are **not password-protected**. Anyone holding the URL can open it until it expires or you revoke it. Treat a share URL as a secret, and set an expiry on anything sensitive.
@@ -50,7 +52,7 @@ Once created, the link is ready to copy and send:
 The dialog also lists every **active link** already created for that asset or directory, with its view and download counts, its expiry date, and buttons to **Copy**, **Revoke**, **Delete**, or **Reauthorize**.
 
 > [!NOTE]
-> Creating a share needs the **Share** permission — `dam.asset.share` for assets, `dam.directory.share` for directories — plus access to the directory the target lives in.
+> Creating a share needs the **Share** permission - `dam.asset.share` for assets, `dam.directory.share` for directories - plus access to the directory the target lives in.
 
 ---
 
@@ -86,7 +88,7 @@ Public share endpoints are throttled per IP address to protect your server from 
 
 ## Managing Shares
 
-Go to **DAM → Shared Links** for a single view of every link ever created — active, expired, and revoked.
+Go to **DAM → Shared Links** for a single view of every link ever created - active, expired, and revoked.
 
 ![DAM > Shared Links datagrid listing shares with Type, Target, Status, Expiry, Views and Downloads columns](./assets/shared-links/shared-links-datagrid.png)
 
@@ -110,7 +112,7 @@ The grid is sorted newest-first and shows 25 rows per page.
 
 | Action | What it does | Permission |
 |---|---|---|
-| **Copy link** | Copies the public URL to your clipboard. | — |
+| **Copy link** | Copies the public URL to your clipboard. | - |
 | **Edit** | Change the custom name and the expiry date. | `dam.shares.revoke` |
 | **Revoke** | Switches the link off. The URL stops working immediately but the record is kept, so you keep the audit trail and the view/download counts. | `dam.shares.revoke` |
 | **Delete** | Permanently removes the share record. | `dam.shares.delete` |
@@ -120,7 +122,7 @@ The grid is sorted newest-first and shows 25 rows per page.
 This is the distinction that matters most in practice:
 
 - **Revoke** is reversible. The link is switched off, but the token is retained.
-- **Reauthorize** turns a revoked link back on — and crucially, **the original URL starts working again**. The person you sent it to does not need a new link. You will see: *"Share link reauthorized — the original URL is active again."*
+- **Reauthorize** turns a revoked link back on - and crucially, **the original URL starts working again**. The person you sent it to does not need a new link. You will see: *"Share link reauthorized - the original URL is active again."*
 - **Delete** is permanent. The token is destroyed. Anyone holding that URL gets **Link not found**, forever, and you cannot bring it back.
 
 > [!TIP]
@@ -130,5 +132,5 @@ This is the distinction that matters most in practice:
 
 ## Related
 
-- [Directory Permissions](./directory-permissions.md) — controlling who can create shares
-- [Setup](./setup.md) — granting the Share and Shared Links permissions
+- [Directory Permissions](./directory-permissions.md) - controlling who can create shares
+- [Setup](./setup.md) - granting the Share and Shared Links permissions

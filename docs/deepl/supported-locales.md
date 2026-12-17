@@ -24,7 +24,7 @@ Most locales are matched by their language - `fr_FR` is French, `ja_JP` is Japan
 
 ## When a language isn't supported
 
-- **Some target languages unsupported** - those are skipped and the rest are translated. You'll see *DeepL does not support …, so they were skipped.*
+- **Some target languages unsupported** - those are skipped and the rest are translated, and the skip is written to the log. You'll see *DeepL does not support …, so they were skipped.*
 - **Source language, or every target language, unsupported** - nothing is translated. You'll see *DeepL does not support locale "…".*
 
 To see every language DeepL offers, check DeepL's [supported languages page](https://developers.deepl.com/docs/getting-started/supported-languages).

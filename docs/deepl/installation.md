@@ -50,12 +50,10 @@ php artisan deepl:install
 | Command | Purpose |
 |---|---|
 | `composer dump-autoload` | Regenerates Composer's autoloader mapping to include the newly added namespace. |
-| `php artisan deepl:install` | Installs the DeepL PHP SDK (`deeplcom/deepl-php`) if it's missing, runs the migrations, and clears the view, route, and config caches. |
+| `php artisan deepl:install` | Installs the DeepL PHP SDK (`deeplcom/deepl-php`) through Composer if it is missing, runs migrations, and clears the view, route and config caches. |
 
-You don't need to install the DeepL SDK yourself - `deepl:install` does it for you.
-
-> [!TIP]
-> If the SDK install fails (for example, `composer` isn't on the server's `PATH`), run `composer require deeplcom/deepl-php` by hand, then run `php artisan deepl:install` again.
+> [!NOTE]
+> If the SDK install fails (for example `composer` is not on the `PATH`), run `composer require deeplcom/deepl-php:^1.18` manually and run `php artisan deepl:install` again.
 
 ### 5. Keep a queue worker running
 
@@ -65,7 +63,7 @@ php artisan queue:work
 
 | Command | Purpose |
 |---|---|
-| `php artisan queue:work` | Starts a queue worker to process DeepL translation jobs in the background. |
+| `php artisan queue:work` | Starts a queue worker to process DeepL translation jobs in the background. Every Apply, bulk and auto-translate save runs as a queued job. |
 
 In production use Supervisor / systemd / Horizon.
 
@@ -73,12 +71,10 @@ In production use Supervisor / systemd / Horizon.
 
 Open **Settings > Roles**, edit the role, and tick the DeepL permissions you want them to have:
 
-- **Credentials** - see the DeepL menu and the credentials list.
-  - **Create** - add a DeepL key.
-  - **Edit** - change a key and its auto-translate settings.
-  - **Delete** - remove a key.
-- **Translate** - use the per-field button, the product wizard, and the AI agent tool.
-- **Bulk translate** - translate many products at once.
+- **DeepL → Credentials** - view DeepL keys, with **Create**, **Edit** (includes Test Connection and Set Default) and **Delete**.
+- **DeepL → Translate** - use the per-field button, the product wizard, and the AI agent tile.
+- **DeepL → Manual translate** - access to the manual translate endpoints. There is no menu entry for a manual translate page in this version.
+- **DeepL → Bulk translate** - translate many products at once.
 
 ![DeepL permissions in Settings > Roles](./images/deepl-acl-image.png)
 

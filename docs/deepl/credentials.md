@@ -84,7 +84,12 @@ This only narrows the list - it can't add attributes that aren't flagged **AI Tr
 
 ### Save your changes
 
-The edit page has no Save button of its own. As soon as you change something, UnoPim's save bar appears at the bottom of the screen:
+Click **Save changes** in the save bar at the bottom of the page. The edit page has no Save button of its own; the save bar appears as soon as you change a field.
+
+> [!NOTE]
+> Auto-translate uses the settings of the default key. If no active key is marked default, the first active key's settings are used.
+
+As soon as you change something, UnoPim's save bar appears at the bottom of the screen:
 
 - **Save changes** - store the changes. You'll see *Credential updated.*
 - **Discard** - throw them away.
@@ -97,7 +102,7 @@ The edit page has no Save button of its own. As soon as you change something, Un
 
 Click the trash icon on a row and confirm.
 
-> You can't delete the default key while it's the only active key. Add or turn on another key first.
+> You can't delete the default key while it is the only active key. Add or turn on another key first.
 
 ---
 

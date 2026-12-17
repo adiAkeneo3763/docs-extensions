@@ -8,17 +8,20 @@ When auto-translate is on, DeepL fills missing translations for you - no extra c
 
 Every product import ends with a translation pass:
 
-1. Each newly imported product is queued for translation.
+1. All products from the import's processed batches are queued as **one** background translation job.
 2. Empty target-language values get filled by DeepL.
 3. If **Replace Existing Value** is on, it also overwrites values that are already filled. If off, those are left alone.
 
-All imported products are translated in one background job. Watch it in [Watch progress](./tracker).
+Watch the run in [Watch progress](./tracker).
 
 ## After saving a product
 
-Create or save a product - in the admin or through the API - and a translation job is queued straight away. No extra clicks.
+Every time a product is created or saved, a background translation job is queued automatically using the default key's **Mapping**. There is no prompt.
 
-It uses the same settings as imports: the **Mapping** on your default key, the **Attribute Mapping** list (if you set one), and **Replace Existing Value**. Only fields with **AI Translate** ticked are translated (see [Mark fields](./attribute-setup)) - anything not flagged is left alone.
+Only fields with **AI Translate** ticked are translated (see [Mark fields](./attribute-setup)). If **Attributes to auto-translate** is filled on the key, only those fields are translated. **Replace Existing Value** works the same way as for imports.
+
+> [!WARNING]
+> Each product save sends the product's text to DeepL again and uses DeepL quota. Turn off **Enable Auto Translate** before large manual editing sessions if you don't want this.
 
 Watch it in [Watch progress](./tracker).
 
